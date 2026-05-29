@@ -1,0 +1,48 @@
+# Netlify configuration for "The Infinite Archive"
+# Static SPA in /public, serverless API in /netlify/functions.
+
+[build]
+  # No build step is required — the client is hand-written static files.
+  command = "echo 'No build step — static client + serverless functions.'"
+  publish = "public"
+  functions = "netlify/functions"
+
+[functions]
+  # esbuild bundles the shared modules in /lib into each function.
+  node_bundler = "esbuild"
+  # Make the shared library available to the bundler.
+  included_files = ["lib/**"]
+
+[dev]
+  publish = "public"
+  framework = "#static"
+  port = 8888
+  functionsPort = 9999
+
+# Friendly REST routes -> serverless functions.
+# The client only ever talks to /api/*.
+[[redirects]]
+  from = "/api/join"
+  to = "/.netlify/functions/join"
+  status = 200
+
+[[redirects]]
+  from = "/api/cmd"
+  to = "/.netlify/functions/cmd"
+  status = 200
+
+[[redirects]]
+  from = "/api/state"
+  to = "/.netlify/functions/state"
+  status = 200
+
+[[redirects]]
+  from = "/api/init-db"
+  to = "/.netlify/functions/init-db"
+  status = 200
+
+# SPA fallback — anything else serves the terminal shell.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

@@ -1,0 +1,20 @@
+{
+  "name": "the-infinite-archive",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The Infinite Archive — a multiplayer philosophical-horror escape-room MUD running on Netlify Functions + Postgres.",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "netlify dev",
+    "init-db": "node ./scripts/init-db.mjs"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.4"
+  },
+  "devDependencies": {
+    "netlify-cli": "^17.0.0"
+  }
+}
