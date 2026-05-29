@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <meta name="description" content="The Infinite Archive — a multiplayer philosophical-horror escape-room MUD." />
+  <meta name="color-scheme" content="dark" />
+  <title>THE INFINITE ARCHIVE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- CRT overlay layers -->
+  <div class="crt-scanlines" aria-hidden="true"></div>
+  <div class="crt-flicker" aria-hidden="true"></div>
+  <div class="crt-vignette" aria-hidden="true"></div>
+
+  <main class="terminal" id="terminal">
+    <header class="bar">
+      <span class="bar-title">THE INFINITE ARCHIVE</span>
+      <span class="bar-room" id="bar-room">— locating you —</span>
+      <span class="bar-status" id="bar-status" data-state="offline">○ OFFLINE</span>
+    </header>
+
+    <div class="body">
+      <section class="screen" id="screen" aria-live="polite" aria-label="Game output">
+        <!-- history lines injected here -->
+      </section>
+
+      <aside class="panel" aria-label="Session status">
+        <div class="panel-block">
+          <h2 class="panel-h">LOCATION</h2>
+          <p class="panel-room" id="panel-room">…</p>
+        </div>
+        <div class="panel-block">
+          <h2 class="panel-h">READING AS</h2>
+          <p class="panel-self" id="panel-self">…</p>
+          <p class="panel-viewport" id="panel-viewport"></p>
+        </div>
+        <div class="panel-block">
+          <h2 class="panel-h">PRESENT</h2>
+          <ul class="panel-players" id="panel-players">
+            <li class="muted">no one yet</li>
+          </ul>
+        </div>
+        <div class="panel-block">
+          <h2 class="panel-h">CARRYING</h2>
+          <ul class="panel-inv" id="panel-inv">
+            <li class="muted">nothing</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <form class="prompt" id="prompt-form" autocomplete="off">
+      <span class="prompt-sigil" id="prompt-sigil">&gt;</span>
+      <input
+        class="prompt-input"
+        id="prompt-input"
+        type="text"
+        spellcheck="false"
+        autocapitalize="none"
+        autocomplete="off"
+        aria-label="Command input"
+        placeholder="type a command…  (try: look, help)"
+      />
+    </form>
+  </main>
+
+  <!-- Name-entry gate -->
+  <div class="gate" id="gate">
+    <div class="gate-card">
+      <pre class="gate-art">
+   ┌────────────────────────────────────────────┐
+   │        T H E   I N F I N I T E              │
+   │              A R C H I V E                  │
+   └────────────────────────────────────────────┘
+      </pre>
+      <p class="gate-blurb">
+        You wake among shelves that do not end. The Archive has been
+        expecting a reader. It would like to know what to call you.
+      </p>
+      <form class="gate-form" id="gate-form">
+        <label class="gate-label" for="gate-name">ENTER A NAME</label>
+        <input
+          class="gate-input"
+          id="gate-name"
+          type="text"
+          maxlength="24"
+          spellcheck="false"
+          autocapitalize="words"
+          placeholder="e.g. Aurelia"
+        />
+        <button class="gate-button" type="submit">ENTER THE ARCHIVE</button>
+        <p class="gate-error" id="gate-error" role="alert"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="./game.js" type="module"></script>
+</body>
+</html>
